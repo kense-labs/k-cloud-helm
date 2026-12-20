@@ -4,21 +4,21 @@ import std;
 import .val;
 
 struct Anchor {
-    name: val::Str = val::Str { .. },
-    val_id: i64 = -1,
-    active: bool = false,
+    name:   val::Str = val::Str { .. },
+    val_id: i64      = -1,
+    active: bool     = false,
 }
 
 root struct Parser {
-    pos: i64 = 0,
-    line: i32 = 1,
-    col: i32 = 1,
-    err_line: i32 = 0,
-    err_col: i32 = 0,
-    has_err: bool = false,
-    err_msg: val::Str = val::Str { .. },
-    anchors: Anchor[>..] = [],
-    scratch: u8[>..<] = [],
+    pos:      i64         = 0,
+    line:     i32         = 1,
+    col:      i32         = 1,
+    err_line: i32         = 0,
+    err_col:  i32         = 0,
+    has_err:  bool        = false,
+    err_msg:  val::Str    = val::Str { .. },
+    anchors:  Anchor[>..] = [],
+    scratch:  u8[>..<]    = [],
 }
 
 fn set_err(p: val::Pool&, st: Parser&, msg: const u8[:]) -> i64 {
@@ -415,7 +415,7 @@ fn parse_block_scalar(p: val::Pool&, text: const u8[:], st: Parser&, parent_inde
     let start_col = st.col;
     let style_ch = adv(text, st); // '|' or '>'
     let is_folded = style_ch == '>';
-    var chomp: i32 = 0; // 0 = clip, -1 = strip, 1 = keep
+    var chomp:           i32 = 0; // 0 = clip, -1 = strip, 1 = keep
     var explicit_indent: i64 = 0;
     while st.pos < text.len && text[st.pos] != '\n' && text[st.pos] != '\r' {
         let c = text[st.pos];
@@ -730,8 +730,8 @@ recursive fn parse_flow(p: val::Pool&, text: const u8[:], st: Parser&) -> i64 {
 
     // Optional anchor / tag
     var anchor_idx: i64 = -1;
-    var tag_off: i64 = 0;
-    var tag_len: i64 = 0;
+    var tag_off:    i64 = 0;
+    var tag_len:    i64 = 0;
     loop {
         if st.pos < text.len && text[st.pos] == '&' {
             let _ = adv(text, st);
@@ -987,8 +987,8 @@ recursive fn parse_value_at(p: val::Pool&, text: const u8[:], st: Parser&, cur_c
 
     // Optional anchor &name and/or tag !!type
     var anchor_idx: i64 = -1;
-    var tag_off: i64 = 0;
-    var tag_len: i64 = 0;
+    var tag_off:    i64 = 0;
+    var tag_len:    i64 = 0;
     loop {
         if st.pos < text.len && text[st.pos] == '&' {
             let _ = adv(text, st);
