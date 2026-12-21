@@ -4,7 +4,7 @@ import .internal.chart_version;
 import .internal.val;
 import .internal.yaml;
 struct Chart { name: u8[..253] = "", version: u8[..255] = "", namespace_name: u8[..63] = "", source: u8[..2048] = "", target: u8[..63] = "" }
-fn helm_diagnostic(rc: i64) -> const u8[:] {
+inline fn helm_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; } if rc == 1 { return "invalid YAML or document size"; } if rc == 2 { return "invalid chart metadata"; }
     if rc == 3 { return "invalid chart version"; } if rc == 4 { return "invalid HelmChart source or namespace"; } return "duplicate release or too many documents";
 }
